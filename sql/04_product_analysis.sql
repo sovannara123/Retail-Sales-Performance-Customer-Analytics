@@ -87,3 +87,36 @@ SELECT
 FROM fact_sales f
 GROUP BY f.profit_band
 ORDER BY MIN(f.profit);
+
+-- C7: Product Pareto — cumulative revenue contribution
+re  
+-- C8: Customer Pareto — cumulative revenue contribution
+WITH customer_revenue AS (
+    SELECT
+        c.customer_id,
+        c.customer_name,
+        c.customer_lifetime_sales,
+        ROUND(SUM(f.sales)::numeric, 2) AS total_spend
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    GROUP BY c.customer_id, c.customer_name, c.customer_lifetime_sales
+),
+ranked AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY total_spend DESC) AS rank,
+        customer_id,
+        customer_name,
+        total_spend,
+        ROUND(100.0 * SUM(total_spend) OVER (ORDER BY total_spend DESC)
+              / SUM(total_spend) OVER (), 1) AS cumulative_pct
+    FROM customer_revenue
+)
+SELECT
+    rank,
+    customer_id,
+    customer_name,
+    total_spend,
+    cumulative_pct AS pct_of_total_revenue
+FROM ranked
+WHERE rank <= 20 OR cumulative_pct <= 80
+ORDER BY rank;

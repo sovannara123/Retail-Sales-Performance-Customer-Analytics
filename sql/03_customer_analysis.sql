@@ -98,3 +98,70 @@ JOIN dim_location l ON f.location_sk = l.location_sk
 GROUP BY l.city, l.state, l.region
 ORDER BY total_sales DESC
 LIMIT 10;
+
+-- D7: Yearly Cohort Analysis — Revenue and Active Customers by Period
+WITH first_purchase AS (
+    SELECT
+        c.customer_id,
+        MIN(d.year) AS cohort_year
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    JOIN dim_date d ON f.date_sk = d.date_sk
+    GROUP BY c.customer_id
+),
+customer_yearly AS (
+    SELECT
+        c.customer_id,
+        d.year,
+        ROUND(SUM(f.sales)::numeric, 2) AS yearly_spend
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    JOIN dim_date d ON f.date_sk = d.date_sk
+    GROUP BY c.customer_id, d.year
+)
+SELECT
+    fp.cohort_year,
+    cy.year - fp.cohort_year AS period_offset,
+    COUNT(DISTINCT cy.customer_id) AS active_customers,
+    ROUND(SUM(cy.yearly_spend)::numeric, 2) AS total_revenue,
+    ROUND(AVG(cy.yearly_spend)::numeric, 2) AS avg_revenue_per_customer
+FROM first_purchase fp
+JOIN customer_yearly cy ON fp.customer_id = cy.customer_id
+GROUP BY fp.cohort_year, cy.year
+ORDER BY fp.cohort_year, cy.year;
+
+-- D8: Yearly Cohort Analysis — Retention Rates
+WITH first_purchase AS (
+    SELECT
+        c.customer_id,
+        MIN(d.year) AS cohort_year
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    JOIN dim_date d ON f.date_sk = d.date_sk
+    GROUP BY c.customer_id
+),
+cohort_sizes AS (
+    SELECT cohort_year, COUNT(*) AS total_customers
+    FROM first_purchase
+    GROUP BY cohort_year
+),
+customer_years AS (
+    SELECT DISTINCT
+        fp.customer_id,
+        fp.cohort_year,
+        d.year
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    JOIN dim_date d ON f.date_sk = d.date_sk
+    JOIN first_purchase fp ON c.customer_id = fp.customer_id
+)
+SELECT
+    cy.cohort_year,
+    cy.year - cy.cohort_year AS period_offset,
+    COUNT(DISTINCT cy.customer_id) AS active_customers,
+    cs.total_customers,
+    ROUND(100.0 * COUNT(DISTINCT cy.customer_id) / cs.total_customers, 2) AS retention_pct
+FROM customer_years cy
+JOIN cohort_sizes cs ON cy.cohort_year = cs.cohort_year
+GROUP BY cy.cohort_year, cy.year, cs.total_customers
+ORDER BY cy.cohort_year, cy.year;
