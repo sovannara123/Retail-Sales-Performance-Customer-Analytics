@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing & coverage
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# Data (raw source — keep cleaned output tracked for reproducibility)
+data/superstore.csv
+
+# Dashboard binary (requires Power BI Desktop to open)
+dashboard/*.pbix
+
+# Reports (generated PDFs)
+reports/*.pdf
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

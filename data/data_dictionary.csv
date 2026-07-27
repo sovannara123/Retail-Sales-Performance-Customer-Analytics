@@ -1,0 +1,35 @@
+Column Name,Data Type,Description,Business Meaning,Example,Used In
+Row ID,Integer,Unique identifier for each record,Technical identifier for each transaction row,1,Data validation
+Order ID,Text,Unique order number,Identifies a customer order,CA-2019-152156,Order analysis
+Order Date,Date,Date when the order was placed,Used for trend and time-series analysis,2019-11-08,Sales trends
+Ship Date,Date,Date when the order was shipped,Used to analyze delivery performance,2019-11-11,Shipping analysis
+Ship Mode,Text,Shipping method selected,Helps analyze logistics and customer preferences,Standard Class,Shipping analysis
+Customer ID,Text,Unique customer identifier,Used to identify repeat customers,CG-12520,Customer analysis
+Customer Name,Text,Customer's name,Identifies top customers,Claire Gute,Customer analysis
+Segment,Text,Customer segment,Groups customers by business segment,Consumer,Customer segmentation
+Country,Text,Customer country,Geographic analysis,United States,Geographic analysis
+City,Text,Customer city,Regional performance analysis,Los Angeles,Geographic analysis
+State,Text,Customer state,State-level sales analysis,California,Geographic analysis
+Postal Code,Integer,Customer postal code,Geographic reference,90036,Geographic analysis
+Region,Text,Sales region,Compares regional performance,West,Regional analysis
+Product ID,Text,Unique product identifier,Identifies products,OFF-BI-10001754,Product analysis
+Category,Text,Product category,High-level product grouping,Office Supplies,Category analysis
+Sub-Category,Text,Product sub-category,Detailed product grouping,Binders,Product analysis
+Product Name,Text,Product description,Identifies best-selling products,Avery Binder,Product analysis
+Sales,Decimal,Sales revenue,Total revenue generated,261.96,Sales KPI
+Quantity,Integer,Units sold,Number of products purchased,2,Sales analysis
+Discount,Decimal,Discount applied,Discount percentage (0–1),0.20,Profitability analysis
+Profit,Decimal,Profit from transaction,Net profit after discount,41.91,Profitability analysis
+Order Year,Integer,Year the order was placed,Enables year-over-year trend analysis,2016,Time-series analysis
+Order Quarter,Integer,Quarter of the order (1–4),Seasonal performance comparisons,4,Seasonal analysis
+Order Month,Integer,Month of the order (1–12),Monthly sales pattern detection,11,Time-series analysis
+Month Name,Text,Name of the order month,Readable month labels for charts,November,Visualization
+Order Week,Integer,ISO week number of the order,Weekly sales tracking,45,Inventory planning
+Day of Week,Text,Day name when order was placed,Identifies weekday/weekend patterns,Tuesday,Customer behavior
+Shipping Days,Integer,Days between Order and Ship Date,Logistics performance metric,3,Logistics analysis
+Profit Margin,Decimal,Profit as percentage of Sales,Profitability independent of price,16.00,Profitability analysis
+Order Value,Decimal,Total sales per order (sum of line items),Average order value KPI,993.90,Customer analysis
+Customer Lifetime Sales,Decimal,Total sales across all orders by customer,Customer lifetime value metric,1148.78,Customer segmentation
+Discount Band,Text,Categorized discount level,Pricing strategy analysis,No Discount,Pricing analysis
+Sales Band,Text,Sales quartile category,Transaction size segmentation,Very High,Sales analysis
+Profit Band,Text,Profitability category (Loss to Exceptional),Transaction-level profit grouping,Moderate Profit,Profitability analysis
