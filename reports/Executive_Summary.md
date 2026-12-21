@@ -23,7 +23,7 @@ This report summarizes findings from an end-to-end analytics pipeline covering *
 | **Total Orders** | 5,009 |
 | **Unique Customers** | 793 |
 | **Average Order Value** | $458.61 |
-| **Average Customer Value** | $2,894.83 |
+| **Average Customer Value** | $2,896.85 |
 | **Loss-Making Transactions** | 1,871 (18.72%, >$156K in losses) |
 | **Top Category by Sales** | Technology |
 | **Top Region by Sales** | West |
@@ -43,7 +43,7 @@ This report summarizes findings from an end-to-end analytics pipeline covering *
 
 ### 3.3 Product & Regional Performance
 - **Technology** leads both revenue and profit, while several **Furniture** sub-categories generate net losses. One-way ANOVA confirms statistically significant profit differences across categories (**p < 0.001**).
-- **West and East** dominate revenue (**$1.40M** combined), while **Central and South** trail (**$0.89M** combined); regional profit differences are also statistically significant (**ANOVA, p < 0.001**). Central carries the highest average discount (**24.0%**) and lowest margin (**7.92%**).
+- **West and East** dominate revenue (**$1.40M** combined), while **Central and South** trail (**$0.89M** combined); regional profit differences are statistically significant (**ANOVA, F = 2.62, p = 0.049**). Central carries the highest average discount (**24.0%**) and lowest margin (**7.92%**).
 
 ### 3.4 Customer Retention & Seasonality
 - Cohort retention analysis shows **73–75% Year-1 retention**, rising to **86.9%–88.2%** in Years 2–3, with average revenue per customer in the 2014 cohort growing from **$814 to $1,031**.
@@ -58,7 +58,7 @@ This report summarizes findings from an end-to-end analytics pipeline covering *
 | **H1:** Higher discounts reduce profitability | Pearson correlation & Welch t-test | **Supported** (r = -0.220, p < 0.001) |
 | **H2:** Technology products generate higher profits | One-way ANOVA | **Supported** (p < 0.001) |
 | **H3:** Consumer segment drives highest sales | Segment aggregation | **Supported** (~50% of revenue) |
-| **H4:** West region generates highest revenue | Regional aggregation & ANOVA | **Supported** (p < 0.001) |
+| **H4:** West region generates highest revenue | Regional aggregation & ANOVA | **Supported** (F = 2.62, p = 0.049) |
 | **H5:** Sales exhibit seasonal trends | Quarterly / monthly trend analysis | **Supported** (consistent Q4 peaks) |
 
 An OLS multiple linear regression model (`Profit ~ Sales + Quantity + Discount + Shipping Days`) further confirms **Sales** as the strongest positive predictor and **Discount** as the strongest negative predictor of profit.

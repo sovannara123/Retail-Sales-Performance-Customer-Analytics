@@ -67,7 +67,7 @@ Read the full stakeholder report in [reports/Executive_Summary.md](reports/Execu
 |---|---|---|---|
 | 1 | **Reform Discount Policy** | Discounts negatively correlate with profit (`r = -0.220, p < 0.001`); 1,871 orders lose money | Reduce loss-making transactions by 20% |
 | 2 | **Prioritize High-Margin Categories** | ANOVA confirms significant profit differences across categories (`p < 0.001`); Technology leads | Lift overall margin from 12.47% toward 15%+ |
-| 3 | **Regional Growth Plan (South & Central)** | West + East generate $1.40M vs. $0.89M in Central + South (`p < 0.001`); Central averages 24.0% discount | Close the $0.51M regional gap |
+| 3 | **Regional Growth Plan (South & Central)** | West + East generate $1.40M vs. $0.89M in Central + South (`ANOVA p = 0.049`); Central averages 24.0% discount | Close the $0.51M regional gap |
 | 4 | **Tiered Customer Retention** | 73–75% Year-1 retention; 2014 cohort avg spend grew from $814 → $1,031 by Year 3 | Protect top 20% *profit*-contributing VIPs |
 | 5 | **Align Inventory to Q4 Peaks** | Consistent Q4 revenue surges and Q1 dips across 2014–2017 | Prevent Q4 stockouts & cut Q1 holding costs |
 
