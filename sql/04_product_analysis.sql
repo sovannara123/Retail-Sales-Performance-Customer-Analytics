@@ -89,7 +89,37 @@ GROUP BY f.profit_band
 ORDER BY MIN(f.profit);
 
 -- C7: Product Pareto — cumulative revenue contribution
-re  
+WITH product_revenue AS (
+    SELECT
+        p.product_id,
+        p.product_name,
+        p.category,
+        ROUND(SUM(f.sales)::numeric, 2) AS total_sales
+    FROM fact_sales f
+    JOIN dim_product p ON f.product_sk = p.product_sk
+    GROUP BY p.product_id, p.product_name, p.category
+),
+ranked AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY total_sales DESC) AS rank,
+        product_id,
+        product_name,
+        category,
+        total_sales,
+        ROUND(100.0 * SUM(total_sales) OVER (ORDER BY total_sales DESC)
+              / NULLIF(SUM(total_sales) OVER (), 0), 1) AS cumulative_pct
+    FROM product_revenue
+)
+SELECT
+    rank,
+    product_id,
+    product_name,
+    category,
+    total_sales,
+    cumulative_pct AS pct_of_total_revenue
+FROM ranked
+WHERE rank <= 20 OR cumulative_pct <= 80
+ORDER BY rank;
 -- C8: Customer Pareto — cumulative revenue contribution
 WITH customer_revenue AS (
     SELECT

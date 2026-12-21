@@ -34,16 +34,23 @@ GROUP BY c.customer_id, c.customer_name, c.segment, l.region, c.customer_lifetim
 ORDER BY lifetime_sales DESC
 LIMIT 10;
 
--- D3: Customer Lifetime Sales by Region
+-- D3: Customer Lifetime Sales by Region (deduplicated per customer-region)
+WITH customer_region AS (
+    SELECT DISTINCT
+        c.customer_id,
+        l.region,
+        c.customer_lifetime_sales
+    FROM fact_sales f
+    JOIN dim_customer c ON f.customer_sk = c.customer_sk
+    JOIN dim_location l ON f.location_sk = l.location_sk
+)
 SELECT
-    l.region,
-    COUNT(DISTINCT c.customer_id) AS customers,
-    ROUND(SUM(c.customer_lifetime_sales)::numeric, 2) AS total_lifetime_sales,
-    ROUND(AVG(c.customer_lifetime_sales)::numeric, 2) AS avg_lifetime_sales
-FROM fact_sales f
-JOIN dim_customer c ON f.customer_sk = c.customer_sk
-JOIN dim_location l ON f.location_sk = l.location_sk
-GROUP BY l.region
+    region,
+    COUNT(*) AS customers,
+    ROUND(SUM(customer_lifetime_sales)::numeric, 2) AS total_lifetime_sales,
+    ROUND(AVG(customer_lifetime_sales)::numeric, 2) AS avg_lifetime_sales
+FROM customer_region
+GROUP BY region
 ORDER BY avg_lifetime_sales DESC;
 
 -- D4: Customer Order Frequency Distribution
