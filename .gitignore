@@ -30,8 +30,11 @@ data/superstore.csv
 # Dashboard binary (requires Power BI Desktop to open)
 dashboard/*.pbix
 
-# Reports (generated PDFs)
+# Reports (generated PDFs & private/internal notes)
 reports/*.pdf
+reports/project_assessment.md
+reports/Interview_QandA.md
+reports/portfolio_audit.md
 
 # IDE
 .vscode/

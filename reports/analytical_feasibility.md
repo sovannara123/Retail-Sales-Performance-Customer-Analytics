@@ -20,7 +20,7 @@
 | **Year-over-Year** | High | 4 years of complete data — `LAG()` window function by year |
 | **Month-over-Month** | High | 47 valid period pairs — `LAG()` window function by month |
 | **Quarter-over-Quarter** | High | ~16 quarters with consistent coverage |
-| **Pareto (80/20)** | High | Top 160 customers (20%) generate 48.3% of revenue. Cl ear concentration pattern across both customers and products. |
+| **Pareto (80/20)** | High | Top 160 customers (20%) generate 48.3% of revenue. Clear concentration pattern across both customers and products. |
 | **Cohort Analysis** | Medium | 4 cohorts by first purchase year (2014: 595, 2015: 136, 2016: 51, 2017: 11). Cohorts are imbalanced — 2014 dominates. Can track subsequent-period spend. |
 | **Retention / Churn** | Medium | 1–17 orders per customer over ~4 years. Can compute repeat rates and time-between-orders by period. Limited by data cutoff (Dec 2017) — churn beyond that is unmeasurable. |
 
