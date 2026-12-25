@@ -1,5 +1,7 @@
 # Retail Sales Performance & Customer Analytics
 
+[![CI](https://github.com/sovannara123/Retail-Sales-Performance-Customer-Analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/sovannara123/Retail-Sales-Performance-Customer-Analytics/actions/workflows/ci.yml)
+
 An end-to-end data analytics and business intelligence project analyzing **9,994 retail transactions** (2014–2017) across **5,009 orders** and **793 customers** from a US superstore.
 
 **Stakeholder Framing:** Prepared for a **Regional Sales Director & Management Team** to diagnose margin leakage, optimize discounting, prioritize high-margin categories, and design tiered customer retention strategies.
